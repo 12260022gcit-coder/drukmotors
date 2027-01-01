@@ -1,0 +1,28 @@
+# Used only by VS Code "Reopen in Container". The database is not exposed outside Docker.
+services:
+  dev:
+    image: golang:1.27
+    command: sleep infinity
+    volumes:
+      - ..:/workspace
+    environment:
+      DATABASE_URL: "host=db port=5432 user=postgres password=devpassword dbname=drukmotors sslmode=disable"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: drukmotors
+      POSTGRES_PASSWORD: devpassword
+    volumes:
+      - dev-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d drukmotors"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  dev-db-data:
