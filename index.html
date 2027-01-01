@@ -247,11 +247,85 @@ footer {
   padding-top:12px;
   font-size:12px;
 }
+
+/* Use the full width of the screen */
+
+main,
+.cols,
+.copy {
+  max-width: none;
+}
+
+/* Laptop: header and banner fill the first screen */
+
+@media (min-width: 1024px) {
+  .screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .screen .panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 24px 32px;
+  }
+  .screen .hero {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+}
+
+/* Tablet and phone */
+
+@media (max-width: 1023px) {
+  .screen .panel {
+    margin: 16px;
+    padding: 16px;
+  }
+  main {
+    padding: 8px 16px 24px;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+  nav {
+    justify-content: center;
+  }
+  nav a {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  .tools {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .tools form {
+    flex: 1;
+  }
+  .card img {
+    height: 200px;
+  }
+  .info {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+}
 </style>
 </head>
 <body>
 
-<!-- Navigation panel (same on every page) -->
+<!-- First screen: navigation panel and hero banner -->
+
+<div class="screen">
 
 <header>
 <a class="logo" href="index.html">Druk<span>Motors</span></a>
@@ -267,9 +341,6 @@ footer {
 </div>
 </header>
 
-<!-- Page content -->
-
-<main>
 <section class="panel">
 <h1>Welcome to DrukMotors</h1>
 <p>Explore our vehicle lineup, book your car and track your order online.</p>
@@ -285,6 +356,11 @@ footer {
 <div class="dots" id="dots"></div>
 </section>
 
+</div>
+
+<!-- Page content -->
+
+<main>
 <!-- Featured vehicles -->
 
 <h2>Explore different vehicles</h2>
