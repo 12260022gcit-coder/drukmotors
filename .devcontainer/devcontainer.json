@@ -3,7 +3,7 @@
   "dockerComposeFile": "compose.yaml",
   "service": "dev",
   "workspaceFolder": "/workspace",
-  "forwardPorts": [8080],
+  "forwardPorts": [8080, 5432],
   "postCreateCommand": "go mod download",
   "customizations": {
     "vscode": {
