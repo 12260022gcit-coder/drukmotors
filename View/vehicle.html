@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle Overview | DrukMotors</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* ===== Colours and basics ===== */
+    :root {
+      --blue: #2563eb;
+      --navy: #172554;
+      --background: #f4f6fb;
+      --line: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { display: flex; flex-direction: column; min-height: 100vh; background: var(--background); color: var(--text); font: 14px Inter, system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    h1 { margin-bottom: 4px; color: var(--navy); font-size: 27px; }
+
+    /* ===== Header ===== */
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 77px; padding: 12px 32px; background: #fff; border-bottom: 1px solid var(--line); }
+    .logo { color: var(--navy); font-size: 25px; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; }
+    .logo span { color: var(--blue); }
+    .wheel { width: 0.66em; height: 0.66em; margin: 0 0.5px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vertical-align: baseline; }
+    .wheel circle { stroke-width: 3.6; }
+    .menu { display: flex; gap: 4px; }
+    .menu a { padding: 5px 16px; border-radius: 8px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+    .menu a.active { background: #dbeafe; }
+    .actions { display: flex; gap: 8px; }
+    .search { display: flex; align-items: center; gap: 10px; width: 224px; height: 44px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; color: var(--muted); }
+    .search:focus-within { border-color: var(--blue); }
+    .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; color: var(--text); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; height: 44px; padding: 0 17px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font: 500 14px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+    .btn:hover { background: #1d4ed8; }
+
+    /* ===== Page layout ===== */
+    main { flex: 1; min-height: 692px; padding: 12px 32px 32px; }
+    .back { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-weight: 500; }
+    .wrap { max-width: 1200px; margin: 18px auto 0; }
+    .wrap.narrow { max-width: 900px; }
+    .error { margin-top: 8px; color: #dc2626; font-size: 13px; }
+    .error:empty { display: none; }
+
+    /* ===== Vehicle list ===== */
+    .hero { display: block; width: 100%; max-height: 360px; margin-bottom: 24px; border-radius: 12px; object-fit: cover; }
+    .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .tag { padding: 4px 12px; border-radius: 99px; background: #dbeafe; color: var(--navy); font-size: 12px; white-space: nowrap; }
+    .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+    .keywords button { padding: 7px 16px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font: 500 13px Inter, system-ui, sans-serif; cursor: pointer; }
+    .keywords button.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .vehicle-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .photo { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #fff; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .info { padding: 16px; border-top: 1px solid var(--line); }
+    .top, .bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .type { color: var(--blue); font-size: 12px; }
+    .info h2 { margin: 8px 0 4px; color: var(--navy); font-size: 17px; }
+    .info p { color: var(--muted); font-size: 13px; }
+    .bottom { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .bottom small { display: block; color: var(--muted); }
+    .bottom strong { color: var(--navy); font-size: 16px; }
+
+    /* ===== Vehicle details ===== */
+    .panel { margin-bottom: 20px; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .panel h2 { margin-bottom: 14px; color: var(--navy); font-size: 19px; }
+    .overview-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .steps-nav { display: flex; gap: 8px; }
+    .steps-nav a { padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; font-weight: 500; }
+    .photo.large { aspect-ratio: 16 / 9; }
+    .thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .thumbs button { width: 110px; height: 70px; padding: 4px; border: 2px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+    .thumbs button.active { border-color: var(--blue); }
+    .thumbs img { width: 100%; height: 100%; object-fit: contain; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    dt { margin-bottom: 4px; color: var(--muted); font-size: 12px; }
+    dd { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+
+    /* ===== Footer ===== */
+    footer { background: var(--navy); color: #dbe4ff; border-top: 1px solid var(--line); }
+    .columns { display: grid; grid-template-columns: 520fr 312fr 384fr; padding: 30px 32px 40px; }
+    .logo.light, .logo.light span { color: #fff; }
+    .logo.light span { color: #dbeafe; }
+    footer p { max-width: 400px; margin: 14px 0 20px; line-height: 20px; }
+    .social { display: flex; gap: 8px; }
+    .social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--blue); color: #fff; font-size: 18px; }
+    footer h3 { margin: 4px 0 14px; color: #fff; font-size: 16px; }
+    footer li { margin-bottom: 9px; line-height: 19px; }
+    footer li i { width: 20px; }
+    .copyright { padding: 16px 32px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 12px; }
+
+    /* ===== Smaller screens ===== */
+    @media (max-width: 1100px) {
+      .topbar { flex-wrap: wrap; }
+      .menu a { font-size: 17px; }
+    }
+    @media (max-width: 700px) {
+      .topbar, main { padding-left: 16px; padding-right: 16px; }
+      .menu, .actions { width: 100%; flex-wrap: wrap; }
+      .menu a { padding: 5px 10px; font-size: 15px; }
+      main { min-height: 0; }
+      .cards { grid-template-columns: 1fr; }
+      .columns { grid-template-columns: 1fr; gap: 24px; padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="/" class="logo" aria-label="DrukMotors">Druk<span>M<svg class="wheel" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v10M5.7 7.5l8.6 5M5.7 12.5l8.6-5"/></svg>t<svg class="wheel" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v10M5.7 7.5l8.6 5M5.7 12.5l8.6-5"/></svg>rs</span></a>
+    <nav class="menu">
+      <a href="/">Home</a>
+      <a href="/" class="active">Vehicle</a>
+      <a href="#">Order Status</a>
+      <a href="#">Contact Us</a>
+    </nav>
+    <div class="actions">
+      <label class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search vehicles..." aria-label="Search vehicles">
+      </label>
+      <a href="#" class="btn"><i class="fa-solid fa-lock"></i> Staff Login</a>
+    </div>
+  </header>
+
+  <main id="detailView">
+    <a href="/" class="back"><i class="fa-solid fa-arrow-left"></i> Back to Vehicles</a>
+    <div class="wrap narrow">
+      <p class="error" id="listError" role="alert"></p>
+      <div id="overview"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="columns">
+      <div>
+        <div class="logo light">Druk<span>M<svg class="wheel" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v10M5.7 7.5l8.6 5M5.7 12.5l8.6-5"/></svg>t<svg class="wheel" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v10M5.7 7.5l8.6 5M5.7 12.5l8.6-5"/></svg>rs</span></div>
+        <p>Authorized multi-brand vehicle dealership delivering transparent pricing, online PayPal booking, and live order tracking across Bhutan.</p>
+        <div class="social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Vehicles</a></li>
+          <li><a href="#">Order Status</a></li>
+          <li><a href="#">Recover Order ID</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact &amp; Showroom</h3>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i> +975 - 17777777 / +975 - 02 - 334455</li>
+          <li><i class="fa-regular fa-envelope"></i> support@drukmotors.bt</li>
+          <li><i class="fa-solid fa-location-dot"></i> Babesa Expressway, Thimphu 11001, Bhutan</li>
+          <li><i class="fa-regular fa-clock"></i> Mon – Sat, 9:00 AM – 6:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 DrukMotors Dealership. All rights reserved.</div>
+  </footer>
+  <script src="vehicles.js"></script>
+</body>
+</html>
