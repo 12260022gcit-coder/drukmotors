@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | DrukMotors</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* Colours from the UI guidelines */
+
+:root {
+  --blue:#2563EB;
+  --light:#DBEAFE;
+  --navy:#172554;
+  --text:#1E293B;
+  --muted:#64748B;
+  --bg:#F4F6FA;
+  --white:#FFFFFF;
+  --line:#E2E8F0;
+}
+
+/* Base styles and typography */
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body {
+  font:14px/1.5 Inter,Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+h1 {
+  font-size:28px;
+  color:var(--navy);
+}
+h2 {
+  font-size:22px;
+  font-weight:600;
+  color:var(--navy);
+  margin-bottom:12px;
+}
+h3 {
+  font-size:16px;
+  font-weight:600;
+}
+main {
+  max-width:1280px;
+  margin:auto;
+  padding:24px 32px;
+  min-height:60vh;
+}
+[data-lucide] {
+  width:20px;
+  height:20px;
+  vertical-align:middle;
+}
+
+/* Navigation panel */
+
+header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 32px;
+  background:var(--white);
+  border-bottom:1px solid var(--line);
+}
+.logo {
+  font-size:24px;
+  font-weight:700;
+}
+.logo span {
+  color:var(--blue);
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+nav a {
+  font-size:18px;
+  font-weight:600;
+  padding:6px 14px;
+  border-radius:8px;
+}
+nav a.active,nav a:hover {
+  background:var(--light);
+}
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+/* Buttons and form fields */
+
+.btn {
+  display:inline-block;
+  background:var(--blue);
+  color:var(--white);
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  font:500 14px Inter,Arial,sans-serif;
+  cursor:pointer;
+}
+input,textarea {
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid #CBD5E1;
+  border-radius:8px;
+  font:inherit;
+}
+input:focus,textarea:focus {
+  outline:2px solid var(--blue);
+}
+label {
+  display:block;
+  font-weight:500;
+  margin:12px 0 4px;
+}
+
+/* Panels */
+
+.panel {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:24px;
+  margin-bottom:24px;
+}
+.narrow {
+  max-width:520px;
+  margin:0 auto 24px;
+}
+
+/* Hero banner: fixed shape keeps every car fully visible */
+
+.hero {
+  position:relative;
+  aspect-ratio:1600/420;
+  margin-top:16px;
+}
+.hero img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:8px;
+  opacity:0;
+  transition:opacity .6s;
+}
+.hero img.show {
+  opacity:1;
+}
+.dots {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:8px;
+}
+.dots button {
+  width:12px;
+  height:12px;
+  border:0;
+  border-radius:50%;
+  background:#CBD5E1;
+  cursor:pointer;
+}
+.dots button.on {
+  background:var(--blue);
+}
+
+/* Vehicle cards */
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));
+  gap:24px;
+}
+.card {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.card img {
+  display:block;
+  width:100%;
+  height:280px;
+  object-fit:contain;
+  padding:12px;
+}
+.info {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:16px 24px;
+  background:var(--navy);
+  color:var(--white);
+}
+
+/* Order status colours */
+
+.done {
+  color:#16A34A;
+}
+.wait {
+  color:#D97706;
+}
+.bad {
+  color:#DC2626;
+}
+
+/* Footer */
+
+footer {
+  background:var(--navy);
+  color:var(--white);
+  padding:24px 32px;
+}
+.cols {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;
+  max-width:1216px;
+  margin:auto;
+}
+.cols a {
+  display:block;
+}
+.copy {
+  max-width:1216px;
+  margin:20px auto 0;
+  border-top:1px solid #334155;
+  padding-top:12px;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation panel (same on every page) -->
+
+<header>
+<a class="logo" href="index.html">Druk<span>Motors</span></a>
+<nav>
+<a href="index.html" class="active">Home</a>
+<a href="#">Vehicles</a>
+<a href="#">Order Status</a>
+<a href="#">Contact Us</a>
+</nav>
+<div class="tools">
+<form onsubmit="return false"><input name="q" type="search" placeholder="Search vehicles..." aria-label="Search vehicles"></form>
+<a class="btn" href="#"><i data-lucide="lock"></i> Staff Login</a>
+</div>
+</header>
+
+<!-- Page content -->
+
+<main>
+<section class="panel">
+<h1>Welcome to DrukMotors</h1>
+<p>Explore our vehicle lineup, book your car and track your order online.</p>
+
+<!-- Hero banner: 4 slides and their select buttons -->
+
+<div class="hero">
+<img src="images/banner1.jpg" alt="Swift and Grand Vitara" class="show">
+<img src="images/banner2.jpg" alt="Brezza and Celerio">
+<img src="images/banner3.jpg" alt="Victoris and Eeco">
+<img src="images/banner4.jpg" alt="Alto 800 and Wagon R">
+</div>
+<div class="dots" id="dots"></div>
+</section>
+
+<!-- Featured vehicles -->
+
+<h2>Explore different vehicles</h2>
+<div class="grid">
+<article class="card" data-name="Swift Hatchback">
+  <img src="images/swit1.jpg" alt="Suzuki Swift">
+  <div class="info"><div><h3>Swift</h3><p>Hatchback. Price on request</p></div>
+  <a class="btn" href="#">Explore Vehicle</a></div>
+</article>
+<article class="card" data-name="Brezza Compact SUV">
+  <img src="images/brezza1.jpg" alt="Suzuki Brezza">
+  <div class="info"><div><h3>Brezza</h3><p>Compact SUV. Price on request</p></div>
+  <a class="btn" href="#">Explore Vehicle</a></div>
+</article>
+<article class="card" data-name="Victoris SUV">
+  <img src="images/victoris2.jpg" alt="Suzuki Victoris">
+  <div class="info"><div><h3>Victoris</h3><p>SUV. Price on request</p></div>
+  <a class="btn" href="#">Explore Vehicle</a></div>
+</article>
+<article class="card" data-name="Grand Vitara SUV">
+  <img src="images/grandVittra1.jpg" alt="Suzuki Grand Vitara">
+  <div class="info"><div><h3>Grand Vitara</h3><p>SUV. Price on request</p></div>
+  <a class="btn" href="#">Explore Vehicle</a></div>
+</article>
+</div>
+
+</main>
+
+<!-- Footer (same on every page) -->
+
+<footer>
+<div class="cols">
+<div><p class="logo">DrukMotors</p><p>Vehicle dealership with online booking and order tracking across Bhutan.</p></div>
+<div><h3>Navigation</h3><a href="index.html">Home</a><a href="#">Vehicles</a><a href="#">Order Status</a><a href="#">Contact Us</a><a href="#">Recover Order ID</a></div>
+<div><h3>Contact and showroom</h3>
+<p><i data-lucide="phone"></i> +975 17777777 / +975 02 334455</p>
+<p><i data-lucide="mail"></i> support@drukmotors.bt</p>
+<p><i data-lucide="map-pin"></i> Babesa Expressway, Thimphu</p>
+<p><i data-lucide="clock"></i> Mon to Sat, 9:00 AM to 6:00 PM</p></div>
+</div>
+<p class="copy">© 2027 DrukMotors Dealership. All rights reserved.</p>
+</footer>
+
+<!-- Icons and page behaviour -->
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
