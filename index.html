@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
-/* Colours from the UI guidelines */
+/* Colours (UI guideline)*/
 
 :root {
   --blue:#2563EB;
@@ -20,7 +20,7 @@
   --line:#E2E8F0;
 }
 
-/* Base styles and typography */
+/* Basic styles */
 
 * {
   box-sizing:border-box;
@@ -62,7 +62,7 @@ main {
   vertical-align:middle;
 }
 
-/* Navigation panel */
+/* Navigation panel styles */
 
 header {
   display:flex;
@@ -101,7 +101,7 @@ nav a.active,nav a:hover {
   gap:8px;
 }
 
-/* Buttons and form fields */
+/* Buttons and forms style */
 
 .btn {
   display:inline-block;
@@ -130,7 +130,7 @@ label {
   margin:12px 0 4px;
 }
 
-/* Panels */
+/* Panels styles */
 
 .panel {
   background:var(--white);
@@ -144,7 +144,7 @@ label {
   margin:0 auto 24px;
 }
 
-/* Hero banner: fixed shape keeps every car fully visible */
+/* Hero banner styling */
 
 .hero {
   position:relative;
@@ -181,7 +181,7 @@ label {
   background:var(--blue);
 }
 
-/* Vehicle cards */
+/* Vehicle cards/ display*/
 
 .grid {
   display:grid;
@@ -211,7 +211,7 @@ label {
   color:var(--white);
 }
 
-/* Order status colours */
+/* Order status /colours */
 
 .done {
   color:#16A34A;
@@ -223,7 +223,7 @@ label {
   color:#DC2626;
 }
 
-/* Footer */
+/* Footer CSS styles */
 
 footer {
   background:var(--navy);
@@ -248,7 +248,7 @@ footer {
   font-size:12px;
 }
 
-/* Use the full width of the screen */
+/* screen width */
 
 main,
 .cols,
@@ -256,7 +256,7 @@ main,
   max-width: none;
 }
 
-/* Laptop: header and banner fill the first screen */
+/* display on laptop */
 
 @media (min-width: 1024px) {
   .screen {
@@ -278,7 +278,7 @@ main,
   }
 }
 
-/* Tablet and phone */
+/* Tablet and phone(screen responsive) */
 
 @media (max-width: 1023px) {
   .screen .panel {
@@ -290,7 +290,7 @@ main,
   }
 }
 
-/* Phone */
+/* Phone screen */
 
 @media (max-width: 600px) {
   header {
@@ -323,7 +323,7 @@ main,
 </head>
 <body>
 
-<!-- First screen: navigation panel and hero banner -->
+<!-- navigation panel and hero banner -->
 
 <div class="screen">
 
@@ -345,7 +345,7 @@ main,
 <h1>Welcome to DrukMotors</h1>
 <p>Explore our vehicle lineup, book your car and track your order online.</p>
 
-<!-- Hero banner: 4 slides and their select buttons -->
+<!--  4 slides and their select buttons for customer -->
 
 <div class="hero">
 <img src="images/banner1.jpg" alt="Swift and Grand Vitara" class="show">
@@ -361,7 +361,7 @@ main,
 <!-- Page content -->
 
 <main>
-<!-- Featured vehicles -->
+<!-- main Featured vehicles -->
 
 <h2>Explore different vehicles</h2>
 <div class="grid">
@@ -389,7 +389,7 @@ main,
 
 </main>
 
-<!-- Footer (same on every page) -->
+<!-- Footer (same /identical on every page) -->
 
 <footer>
 <div class="cols">
@@ -404,7 +404,7 @@ main,
 <p class="copy">© 2027 DrukMotors Dealership. All rights reserved.</p>
 </footer>
 
-<!-- Icons and page behaviour -->
+<!-- Icons and page behaviour on page -->
 
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="script.js"></script>

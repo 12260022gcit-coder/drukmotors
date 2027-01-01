@@ -2,7 +2,7 @@
 
 if (window.lucide) lucide.createIcons();
 
-// Hero banner: change every 10 seconds
+// Hero banner: change every 10 seconds time
 
 const slides = document.querySelectorAll(".hero img");
 const dots = document.getElementById("dots");
@@ -20,7 +20,7 @@ function showSlide(index) {
   timer = setInterval(() => showSlide((current + 1) % slides.length), 10000);
 }
 
-// Build one small button for each banner
+// button for each banner to select
 
 if (dots) {
   slides.forEach((slide, i) => {
